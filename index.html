@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Deriva</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+
+<nav class="dock" aria-label="Navegação entre instrumentos">
+  <a href="#campo" class="dock-dot" data-section="campo" aria-label="Campo Gravitacional"><span></span></a>
+  <a href="#som" class="dock-dot" data-section="som" aria-label="Sequenciador de Pulsos"><span></span></a>
+  <a href="#jardim" class="dock-dot" data-section="jardim" aria-label="Jardim Procedural"><span></span></a>
+  <a href="#memoria" class="dock-dot" data-section="memoria" aria-label="Constelação de Memória"><span></span></a>
+</nav>
+
+<button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false">
+  <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M19 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".6"/></svg>
+  <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <span class="sound-label">Som</span>
+</button>
+
+<main>
+  <section id="campo" class="stage stage-gravity">
+    <canvas id="gravity-canvas"></canvas>
+    <div class="hud hud-top">
+      <p class="eyebrow">Instrumento 01 — Gravidade</p>
+      <h1 class="display-title">Deriva</h1>
+      <p class="lede">Quatro instrumentos generativos que reagem ao seu toque — gravidade, som, crescimento e memória. Comece tocando no vazio abaixo.</p>
+      <p class="hint">Mova o cursor para atrair as partículas. Toque para ancorar um campo gravitacional (máx. 5) — toque nele de novo para soltá-lo.</p>
+    </div>
+    <div class="hud hud-bottom-left readout">
+      <span><b id="stat-particles">0</b> partículas</span>
+      <span><b id="stat-wells">0</b>/5 campos</span>
+    </div>
+    <a href="#som" class="scroll-cue" aria-label="Ir para o próximo instrumento">
+      <span>Próximo instrumento</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+  <section id="som" class="stage stage-synth">
+    <div class="hud hud-top">
+      <p class="eyebrow">Instrumento 02 — Som</p>
+      <h2 class="display-title-sm">Sequenciador de Pulsos</h2>
+      <p class="lede">Toque nas células para compor um loop de oito passos. Cada linha é uma nota da escala pentatônica: não existe combinação errada.</p>
+    </div>
+
+    <div class="synth-panel">
+      <div class="transport">
+        <button id="synth-play" class="btn btn-primary" type="button" aria-pressed="false">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7V5z" fill="currentColor"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+          <span id="synth-play-label">Tocar</span>
+        </button>
+        <label class="tempo">
+          <span>Tempo</span>
+          <input id="synth-tempo" type="range" min="60" max="180" value="112" step="1">
+          <b id="synth-tempo-value">112</b><span class="unit">bpm</span>
+        </label>
+        <button id="synth-random" class="btn btn-ghost" type="button">Aleatório</button>
+        <button id="synth-clear" class="btn btn-ghost" type="button">Limpar</button>
+      </div>
+      <div id="synth-grid" class="synth-grid" role="grid" aria-label="Grade de sequenciamento"></div>
+    </div>
+  </section>
+
+  <section id="jardim" class="stage stage-garden">
+    <canvas id="garden-canvas"></canvas>
+    <div class="hud hud-top">
+      <p class="eyebrow">Instrumento 03 — Crescimento</p>
+      <h2 class="display-title-sm">Jardim Procedural</h2>
+      <p class="lede">Toque no chão para plantar uma semente. Cada uma cresce numa forma única, ramificada na hora pelo seu navegador.</p>
+    </div>
+    <div class="hud hud-bottom-left readout">
+      <span><b id="stat-plants">0</b>/40 plantas</span>
+    </div>
+    <button id="garden-toggle-time" class="btn btn-ghost hud hud-bottom-right" type="button">Alternar para noite</button>
+  </section>
+
+  <section id="memoria" class="stage stage-constellation">
+    <canvas id="constellation-canvas"></canvas>
+    <div class="hud hud-top">
+      <p class="eyebrow">Instrumento 04 — Memória</p>
+      <h2 class="display-title-sm">Constelação de Memória</h2>
+      <p class="lede">Escreva uma palavra solta, uma lembrança, um pensamento. Ela vira estrela e se conecta ao que veio antes — guardado neste navegador.</p>
+    </div>
+    <form id="constellation-form" class="constellation-form hud hud-bottom" autocomplete="off">
+      <input id="constellation-input" type="text" maxlength="40" placeholder="Escreva algo e pressione Enter…" autocomplete="off">
+      <button type="submit" class="btn btn-primary">Adicionar estrela</button>
+      <button type="button" id="constellation-clear" class="btn btn-ghost">Limpar</button>
+    </form>
+  </section>
+
+  <footer class="site-footer">
+    <p>Feito com Canvas 2D e Web Audio — sem bibliotecas, sem servidor, só o seu navegador.</p>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+<script src="gravity.js"></script>
+<script src="synth.js"></script>
+<script src="garden.js"></script>
+<script src="constellation.js"></script>
+
+</body></html>
